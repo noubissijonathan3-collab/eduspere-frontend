@@ -60,6 +60,8 @@ return [
 
     'portal_fallback' => env('APP_PORTAL_FALLBACK', true),
 
+    'portal_prefix_routing' => env('APP_PORTAL_PREFIX_ROUTING', false),
+
     'asset_url' => env('ASSET_URL', '/'),
 
     /*

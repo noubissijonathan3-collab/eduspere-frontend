@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 $domain = config('app.domain');
-$usePrefix = app()->environment('local') && config('app.portal_fallback', true);
+$usePrefix = config('app.portal_prefix_routing') || (app()->environment('local') && config('app.portal_fallback', true));
 
 // ─── Public Website (edusphere.edu.ng / localhost:8000) ───
 if ($usePrefix) {
