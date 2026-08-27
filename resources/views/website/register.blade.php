@@ -336,7 +336,12 @@
     function registrationWizard() {
         const API_BASE = window.EDUSPHERE_API + '/api/v1/registration';
 
-        const savedData = JSON.parse(sessionStorage.getItem('edusphere_registration') || '{}');
+        let savedData = {};
+        try {
+            savedData = JSON.parse(sessionStorage.getItem('edusphere_registration') || '{}') || {};
+        } catch (e) {
+            savedData = {};
+        }
 
         const regionMap = {
             'Cameroon': ['Centre', 'Littoral', 'West', 'North West', 'South West', 'North', 'Far North', 'Adamawa', 'East', 'South'],
@@ -771,7 +776,12 @@
             },
 
             init() {
-                const saved = JSON.parse(sessionStorage.getItem('edusphere_registration') || '{}');
+                let saved = {};
+                try {
+                    saved = JSON.parse(sessionStorage.getItem('edusphere_registration') || '{}') || {};
+                } catch (e) {
+                    saved = {};
+                }
                 if (saved.registrationId) this.registrationId = saved.registrationId;
                 if (saved.currentStep) {
                     this.currentStep = saved.currentStep;
